@@ -1,5 +1,17 @@
-part of 'news_bloc.dart';
+import 'package:equatable/equatable.dart';
 
-sealed class NewsEvent {}
+sealed class NewsEvent extends Equatable {
+  const NewsEvent();
 
-final class LoadNewsEvent extends NewsEvent {}
+  @override
+  List<Object?> get props => [];
+}
+
+class GetNewsEvent extends NewsEvent {
+  const GetNewsEvent(this.query);
+
+  final String query;
+
+  @override
+  List<Object?> get props => [query];
+}

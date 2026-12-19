@@ -1,8 +1,11 @@
-import 'package:news_app/news/domain/entity/news_article_entity.dart';
+import 'package:news_app/news/data/model/news_article_model.dart';
 
 abstract class NewsRepo {
-  Future<List<NewsArticleEntity>> getNewsArticles({
-    required String query,
-    required String from,
-  });
+  Future<List<NewsArticleModel>> getNewsArticles(String query);
+}
+
+class NewsRequestException implements Exception {
+  const NewsRequestException(this.message);
+
+  final String message;
 }

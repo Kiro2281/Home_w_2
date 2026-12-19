@@ -1,19 +1,35 @@
-part of 'news_bloc.dart';
+import 'package:equatable/equatable.dart';
+import 'package:news_app/news/domain/entity/news_article_entity.dart';
 
-sealed class NewsState {}
+sealed class NewsState extends Equatable {
+  const NewsState();
 
-final class NewsInitial extends NewsState {}
-
-final class NewsLoading extends NewsState {}
-
-final class NewsLoaded extends NewsState {
-  NewsLoaded({required this.articles});
-
-  final List<NewsArticleEntity> articles;
+  @override
+  List<Object?> get props => [];
 }
 
-final class NewsError extends NewsState {
-  NewsError({required this.message});
+class NewsInitial extends NewsState {
+  const NewsInitial();
+}
+
+class NewsLoading extends NewsState {
+  const NewsLoading();
+}
+
+class NewsSuccess extends NewsState {
+  const NewsSuccess(this.news);
+
+  final List<NewsArticleEntity> news;
+
+  @override
+  List<Object?> get props => [news];
+}
+
+class NewsFailure extends NewsState {
+  const NewsFailure(this.message);
 
   final String message;
+
+  @override
+  List<Object?> get props => [message];
 }

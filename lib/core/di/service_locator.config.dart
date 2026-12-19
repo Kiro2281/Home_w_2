@@ -34,18 +34,20 @@ extension GetItInjectableX on _i174.GetIt {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final appModule = _$AppModule();
     gh.singleton<_i207.Talker>(() => appModule.talker);
-    gh.singleton<_i361.Dio>(() => appModule.dio(gh<_i207.Talker>()));
+    gh.singleton<_i361.Dio>(() => appModule.dio());
     gh.lazySingleton<_i337.NewsRemoteDataSource>(
-      () => _i857.NewsRemoteDataSourceImpl(gh<_i361.Dio>()),
+      () => _i857.NewsRemoteDataSourceImpl(dio: gh<_i361.Dio>()),
     );
     gh.lazySingleton<_i51.NewsRepo>(
-      () => _i818.NewsRepoImpl(gh<_i337.NewsRemoteDataSource>()),
+      () => _i818.NewsRepoImpl(dataSource: gh<_i337.NewsRemoteDataSource>()),
     );
     gh.lazySingleton<_i196.GetNewsArticlesUseCase>(
-      () => _i196.GetNewsArticlesUseCase(gh<_i51.NewsRepo>()),
+      () => _i196.GetNewsArticlesUseCase(repo: gh<_i51.NewsRepo>()),
     );
     gh.factory<_i267.NewsBloc>(
-      () => _i267.NewsBloc(gh<_i196.GetNewsArticlesUseCase>()),
+      () => _i267.NewsBloc(
+        getNewsArticlesUseCase: gh<_i196.GetNewsArticlesUseCase>(),
+      ),
     );
     return this;
   }

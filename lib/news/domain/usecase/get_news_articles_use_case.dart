@@ -1,18 +1,29 @@
 import 'package:injectable/injectable.dart';
-
+import 'package:news_app/news/data/model/news_article_model.dart';
 import 'package:news_app/news/domain/entity/news_article_entity.dart';
 import 'package:news_app/news/domain/repo/news_repo.dart';
 
-@lazySingleton
+@LazySingleton()
 class GetNewsArticlesUseCase {
-  GetNewsArticlesUseCase(this._newsRepo);
+  const GetNewsArticlesUseCase({required this.repo});
 
-  final NewsRepo _newsRepo;
+  final NewsRepo repo;
 
-  Future<List<NewsArticleEntity>> call({String query = 'tesla'}) {
-    final DateTime weekAgo = DateTime.now().subtract(const Duration(days: 7));
-    final String from =
-        '${weekAgo.year}-${weekAgo.month.toString().padLeft(2, '0')}-${weekAgo.day.toString().padLeft(2, '0')}';
-    return _newsRepo.getNewsArticles(query: query, from: from);
+  Future<List<NewsArticleEntity>> call(String query) async {
+    final List<NewsArticleModel> list = await repo.getNewsArticles(query);
+
+    return list
+        .map(
+          (model) => NewsArticleEntity(
+            author: model.author ?? 'Unknown author',
+            title: model.title ?? 'No title',
+            description: model.description ?? 'No description',
+            url: model.url ?? '',
+            urlToImage: model.urlToImage ?? '',
+            publishedAt: model.publishedAt ?? '',
+            content: model.content ?? '',
+          ),
+        )
+        .toList();
   }
 }

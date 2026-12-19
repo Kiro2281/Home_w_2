@@ -17,26 +17,27 @@ abstract class AppModule {
   Talker get talker => TalkerFlutter.init();
 
   @singleton
-  Dio dio(Talker talker) {
+  Dio dio() {
     final dio = Dio(
       BaseOptions(
-        baseUrl: 'https://newsapi.org/',
+        baseUrl: "https://newsapi.org/",
+        headers: {'X-Api-Key': const String.fromEnvironment('NEWS_API_KEY')},
         connectTimeout: const Duration(seconds: 10),
         receiveTimeout: const Duration(seconds: 10),
       ),
     );
     dio.interceptors.add(
       TalkerDioLogger(
-        talker: talker,
+        talker: getIt<Talker>(),
         settings: const TalkerDioLoggerSettings(
           printRequestData: true,
           printRequestHeaders: false,
+          printErrorHeaders: false,
+          hiddenHeaders: {'X-Api-Key'},
           printResponseData: true,
           printResponseMessage: true,
           printResponseHeaders: true,
           printResponseTime: true,
-          printErrorHeaders: false,
-          hiddenHeaders: {'X-Api-Key'},
         ),
       ),
     );
@@ -44,20 +45,44 @@ abstract class AppModule {
   }
 }
 
-// Ручной вариант из первой части урока. Используется вместо getIt.init().
-// final module = _ManualModule();
-// getIt.registerSingleton<Talker>(module.talker);
-// getIt.registerLazySingleton<Dio>(() => module.dio(getIt<Talker>()));
+// Future<void> setupServiceLocator() async {
+// getIt.registerSingleton<Talker>(TalkerFlutter.init());
+
+// getIt.registerLazySingleton<Dio>(() {
+//   final dio = Dio(
+//     BaseOptions(
+//       baseUrl: "https://newsapi.org/",
+//       connectTimeout: const Duration(seconds: 10),
+//       receiveTimeout: const Duration(seconds: 10),
+//     ),
+//   );
+//
+//   dio.interceptors.add(
+//     TalkerDioLogger(
+//       talker: getIt<Talker>(),
+//       settings: const TalkerDioLoggerSettings(
+//         printRequestData: true,
+//         printRequestHeaders: false,
+//         printResponseData: true,
+//         printResponseMessage: true,
+//         printResponseHeaders: true,
+//         printResponseTime: true,
+//       ),
+//     ),
+//   );
+//   return dio;
+// });
+//
 // getIt.registerLazySingleton<NewsRemoteDataSource>(
-//   () => NewsRemoteDataSourceImpl(getIt<Dio>()),
+//   () => NewsRemoteDataSourceImpl(dio: getIt<Dio>()),
 // );
 // getIt.registerLazySingleton<NewsRepo>(
-//   () => NewsRepoImpl(getIt<NewsRemoteDataSource>()),
+//   () => NewsRepoImpl(dataSource: getIt<NewsRemoteDataSource>()),
 // );
 // getIt.registerLazySingleton<GetNewsArticlesUseCase>(
-//   () => GetNewsArticlesUseCase(getIt<NewsRepo>()),
+//   () => GetNewsArticlesUseCase(repo: getIt<NewsRepo>()),
 // );
 // getIt.registerFactory<NewsBloc>(
-//   () => NewsBloc(getIt<GetNewsArticlesUseCase>()),
+//   () => NewsBloc(getNewsArticlesUseCase: getIt<GetNewsArticlesUseCase>()),
 // );
-// class _ManualModule extends AppModule {}
+// }

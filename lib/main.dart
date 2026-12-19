@@ -1,15 +1,11 @@
-import 'package:bloc/bloc.dart';
-import 'package:news_app/core/di/service_locator.dart';
-import 'package:talker_bloc_logger/talker_bloc_logger.dart';
-import 'package:talker_flutter/talker_flutter.dart';
 import 'package:flutter/material.dart';
+import 'package:news_app/core/di/service_locator.dart';
 import 'package:news_app/news/ui/page/news_page.dart';
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+void main() async {
   await setupServiceLocator();
-  Bloc.observer = TalkerBlocObserver(talker: getIt<Talker>());
-  runApp(const MyApp());
+
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -18,12 +14,9 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'News',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
-      ),
-      home: const NewsPage(),
+      title: 'Flutter Demo',
+      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
+      home: NewsPage(),
     );
   }
 }
